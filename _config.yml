@@ -1,9 +1,15 @@
 # Jekyll Configuration
 title: Nurgun Hajirahimova
 description: Building things that matter
+
+# GitHub Pages Configuration
+# For repository named 'nurgun-portfolio', use: baseurl: /nurgun-portfolio
+# For user/organization site (username.github.io), use: baseurl: ""
+# Update the url below to match your GitHub Pages URL
 url: https://nurgunhajirahimova-glitch.github.io
-baseurl: /nurgun-portfolio
-author: Your Name
+baseurl: /nurgun-portfolio  # Change this to match your repository name, or "" for user site
+
+author: Nurgun Hajirahimova
 email: nhajirahimova27008@ada.edu.az
 
 # Build settings
@@ -35,6 +41,8 @@ exclude:
   - Gemfile.lock
   - README.md
   - node_modules
+  - aichat.md
+  - index.md
 
 # Pagination (optional)
 paginate: 10

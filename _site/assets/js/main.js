@@ -14,7 +14,7 @@
      * Reduces padding when user scrolls down
      */
     function initHeaderScroll() {
-        const header = document.querySelector('.header');
+        const header = document.querySelector('header');
         if (!header) return;
 
         window.addEventListener('scroll', function() {
@@ -54,7 +54,7 @@
      * Highlights the current page in navigation
      */
     function initActiveNav() {
-        const navLinks = document.querySelectorAll('.header__nav-link');
+        const navLinks = document.querySelectorAll('header nav a');
         const currentPath = window.location.pathname.replace(/\/$/, '') || '/';
 
         navLinks.forEach(link => {
@@ -66,6 +66,32 @@
             } else {
                 link.classList.remove('is-active');
             }
+        });
+    }
+
+    /**
+     * Add fade-in animation for page content
+     */
+    function initFadeIn() {
+        const main = document.querySelector('main');
+        if (main) {
+            main.style.opacity = '0';
+            main.style.transition = 'opacity 0.5s ease-in';
+            setTimeout(() => {
+                main.style.opacity = '1';
+            }, 100);
+        }
+    }
+
+    /**
+     * Add hover effects for project cards
+     */
+    function initProjectCards() {
+        const projects = document.querySelectorAll('.project');
+        projects.forEach(project => {
+            project.addEventListener('mouseenter', function() {
+                this.style.transition = 'all 0.3s ease';
+            });
         });
     }
 
@@ -109,6 +135,8 @@
         initActiveNav();
         initPrint();
         initTouchDetection();
+        initFadeIn();
+        initProjectCards();
     }
 
     // Start initialization

@@ -7,16 +7,20 @@ group :jekyll_plugins do
   gem "jekyll-seo-tag", "~> 2.8"
 end
 gem "minima", "~> 2.5"
-gem "csv"
-gem "base64"
-gem "logger"
+gem "csv"  # Required for Jekyll on Ruby 3.4+
 
-
-
-platforms :mingw, :x64_mingw, :mswin do
-  gem "tzinfo", ">= 1", "< 3"
-  gem "tzinfo-data"
+# Local development gems (not needed on GitHub Pages)
+if ENV['JEKYLL_ENV'] != 'production'
+  gem "webrick", "~> 1.7"
 end
 
-## removed wdm to avoid native build errors on Windows without MSYS2
+# Windows-specific gems (only for local development)
+platforms :windows do
+  gem "tzinfo", ">= 1", "< 3"
+  gem "tzinfo-data"
+  if ENV['JEKYLL_ENV'] != 'production'
+    gem "wdm", ">= 0.1.0"
+  end
+end
+
 gem "http_parser.rb", "~> 0.6.0", platforms: [:ruby]

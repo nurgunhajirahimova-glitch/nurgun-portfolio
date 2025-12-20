@@ -11,10 +11,11 @@ html {
 }
 body {
   margin: 0;
-  background: #ffe4e6;
+  background: #fff;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, Roboto, Oxygen-Sans, Cantarell, 'Helvetica Neue', sans-serif;
   -webkit-font-feature-settings: 'liga' 1, 'kern' 1;
   font-feature-settings: 'liga' 1, 'kern' 1;
+  scroll-behavior: smooth;
 }
 
 /* ============================================================================
@@ -22,72 +23,96 @@ body {
    ============================================================================ */
 header {
   position: relative;
-  height: 45vh;
-  min-height: 280px;
+  min-height: 400px;
   width: 100%;
   overflow: hidden;
   background: #212220;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 6vw));
+  padding: 2rem 0 4rem;
+  transition: all 0.3s ease;
 }
-header div {
-  position: absolute;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+header.scrolled {
+  min-height: 350px;
+  padding: 1.5rem 0 3rem;
+}
+header.scrolled h1 {
+  font-size: clamp(2rem, 6vw, 4.5rem);
+}
+header > div {
   width: 80vw;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
   padding-bottom: 1.5rem;
-  margin: 0 10vw;
-  bottom: calc(6vw + 3rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }
 header h1 {
-  margin: 0;
-  font-size: 6rem;
-  line-height: 0.6;
+  margin: 0 0 0.5rem 0;
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  line-height: 1.1;
   font-weight: 700;
-  margin-top: 3rem;
+  letter-spacing: -0.02em;
 }
 header h1 a {
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.95);
   text-decoration: none;
+  transition: color 0.3s ease;
+  display: inline-block;
+}
+header h1 a:hover {
+  color: #fff;
+  transform: translateY(-2px);
 }
 header h2 {
-  font-size: 1.125rem;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.6);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.7);
   font-weight: 300;
-  margin: -0.6rem 0 0;
+  margin: 0.5rem 0 2rem 0;
+}
+header form {
+  position: absolute;
+  top: 0;
+  right: 0;
+  margin: 0;
 }
 header form fieldset {
-  position: absolute;
-  right: 0;
-  bottom: 0;
   border: 0;
   padding: 0;
   margin: 0;
-  width: 100%;
-  text-align: right;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 header form fieldset label {
   display: none;
 }
 header form fieldset input {
-  text-align: left;
-  border: 0;
-  background: transparent;
-  font-size: 1rem;
-  height: 1.5rem;
-  line-height: 1.5rem;
-  color: rgba(255, 255, 255, 0.6);
-  width: auto;
-  padding: 0;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  font-size: 0.9rem;
+  height: 2rem;
+  padding: 0 0.75rem;
+  color: rgba(255, 255, 255, 0.9);
+  width: 200px;
+  transition: all 0.3s ease;
+}
+header form fieldset input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.4);
+  width: 250px;
+}
+header form fieldset input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
 }
 header form fieldset button {
   display: none;
 }
 header nav {
-  bottom: -2rem;
-  right: 0;
-  position: absolute;
+  margin-top: 2rem;
   width: 100%;
-  font-size: 1.125rem;
 }
 header nav ul {
   width: 100%;
@@ -95,15 +120,44 @@ header nav ul {
   list-style: none;
   margin: 0;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+header nav ul li {
+  margin: 0;
 }
 header nav ul li a {
-  padding: 0;
-  color: rgba(255, 255, 255, 0.5);
+  padding: 0.5rem 0;
+  color: rgba(255, 255, 255, 0.6);
   text-decoration: none;
+  font-size: 1rem;
+  position: relative;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+header nav ul li a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.8);
+  transition: width 0.3s ease;
 }
 header nav ul li a:hover {
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.95);
+  transform: translateY(-2px);
+}
+header nav ul li a:hover::after {
+  width: 100%;
+}
+header nav ul li a.is-active {
+  color: rgba(255, 255, 255, 0.95);
+}
+header nav ul li a.is-active::after {
+  width: 100%;
 }
 
 /* ============================================================================
@@ -153,9 +207,13 @@ main a {
   color: #597530;
   text-decoration: none;
   border-bottom: 1px solid rgba(185, 59, 46, 0.6);
+  transition: all 0.3s ease;
+  position: relative;
 }
 main a:hover {
   border-bottom-color: rgba(185, 59, 46, 1);
+  color: #4a5f28;
+  transform: translateY(-1px);
 }
 
 /* ============================================================================
@@ -210,6 +268,17 @@ main a:hover {
   vertical-align: top;
   width: auto;
   margin-top: 0;
+  padding: 1.5rem;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+.project:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  border-color: rgba(89, 117, 48, 0.3);
 }
 .project h3 {
   font-size: 1.5rem;
@@ -220,6 +289,10 @@ main a:hover {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  transition: color 0.3s ease;
+}
+.project h3 a:hover {
+  color: #4a5f28;
 }
 .project h3 img {
   width: 32px;
@@ -232,9 +305,14 @@ main a:hover {
 }
 .project h4 a {
   color: #597530;
+  transition: color 0.3s ease;
+}
+.project h4 a:hover {
+  color: #4a5f28;
 }
 .project p {
   margin: 0.75rem 0;
+  line-height: 1.6;
 }
 .meta {
   opacity: 1;
@@ -261,6 +339,12 @@ main a:hover {
   margin: 0 auto 1.5rem;
   border: 3px solid #597530;
   object-fit: cover;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(89, 117, 48, 0.3);
+}
+.home__profile-photo:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(89, 117, 48, 0.4);
 }
 .home h2 {
   font-size: 2rem;
@@ -270,6 +354,8 @@ main a:hover {
   font-size: 1.25rem;
   color: #6d6e68;
   line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
 }
 
 /* ============================================================================
@@ -286,6 +372,12 @@ main a:hover {
 .recent-posts li {
   padding: 0.75rem 0;
   border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+.recent-posts li:hover {
+  padding-left: 0.5rem;
+  background: rgba(89, 117, 48, 0.05);
+  border-radius: 4px;
 }
 .recent-posts li:last-child {
   border-bottom: none;
@@ -294,9 +386,11 @@ main a:hover {
   color: #597530;
   text-decoration: none;
   border-bottom: 1px solid rgba(185, 59, 46, 0.6);
+  transition: all 0.3s ease;
 }
 .recent-posts a:hover {
   border-bottom-color: rgba(185, 59, 46, 1);
+  color: #4a5f28;
 }
 .post-date {
   color: #6d6e68;
@@ -339,9 +433,12 @@ footer a {
   color: #597530;
   text-decoration: none;
   border-bottom: 1px solid rgba(185, 59, 46, 0.6);
+  transition: all 0.3s ease;
 }
 footer a:hover {
   border-bottom-color: rgba(185, 59, 46, 1);
+  color: #4a5f28;
+  transform: translateX(4px);
 }
 footer p {
   text-align: center;
@@ -354,18 +451,52 @@ footer p {
    Responsive
    ============================================================================ */
 @media screen and (max-width: 40rem) {
+  header {
+    min-height: 300px;
+    padding: 1.5rem 0 3rem;
+  }
+  header > div {
+    width: 90vw;
+  }
   header h1 {
-    font-size: 3.5rem;
-    margin-top: 1.5rem;
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
   }
   header h2 {
     font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  header form {
+    position: static;
+    margin-bottom: 1rem;
+  }
+  header form fieldset input {
+    width: 100%;
+  }
+  header form fieldset input:focus {
+    width: 100%;
+  }
+  header nav ul {
+    gap: 1rem;
   }
   main h2 {
     font-size: 1.75rem;
   }
   main h3 {
     font-size: 1.25rem;
+  }
+  .home__profile-photo {
+    width: 120px;
+    height: 120px;
+  }
+  .home h2 {
+    font-size: 1.5rem;
+  }
+  .home__intro-text {
+    font-size: 1.125rem;
+  }
+  .project {
+    padding: 1rem;
   }
   footer > div {
     flex-direction: column;

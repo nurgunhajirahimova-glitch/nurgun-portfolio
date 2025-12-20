@@ -1,0 +1,15 @@
+- title: "Student Study App"
+  description: "A lightweight study application focusing on performance and accessibility."
+  url: "/projects/fast-app"
+  group: "1"
+
+- title: "Component Design System"
+  description: "A small component library with tokens and Storybook documentation."
+  url: "/projects/design-system"
+  group: "2"
+
+- title: "Accessibility Audit Tool"
+  description: "A tool to run automated accessibility audits and generate reports."
+  url: "/projects/accessibility-tool"
+  group: "3"
+

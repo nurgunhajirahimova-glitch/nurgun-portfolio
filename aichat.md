@@ -255,7 +255,7 @@ bonaqua/
 | **post.html** | Blog post template. Displays post title, date, categories, content, and previous/next navigation. Extends default.html. |
 
 ### **Includes** (_includes)
-Reusable HTML components that can be included in layouts with `{% include %}` tags.
+Reusable HTML components that can be included in layouts using the include tag syntax.
 
 | File | Purpose |
 |------|---------|

@@ -123,10 +123,58 @@ This site follows the design principles of kilianvalkhof.com:
 
 ### GitHub Pages
 
-1. Push your site to a GitHub repository
-2. In repository settings, enable GitHub Pages
-3. Select the branch to publish (usually `main` or `gh-pages`)
-4. Your site will be available at `username.github.io/repository` or `yourdomain.com`
+#### Option 1: Automatic Deployment (Recommended)
+
+1. **Push your code to GitHub:**
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git branch -M main
+   git remote add origin https://github.com/yourusername/your-repo-name.git
+   git push -u origin main
+   ```
+
+2. **Configure GitHub Pages:**
+   - Go to your repository on GitHub
+   - Click **Settings** → **Pages**
+   - Under **Source**, select **GitHub Actions**
+   - The site will build automatically on every push
+
+3. **Update `_config.yml` for your repository:**
+   - If your repository is named `nurgun-portfolio`, the `baseurl` should be `/nurgun-portfolio`
+   - If your repository is `username.github.io`, set `baseurl: ""` (empty)
+   - Update the `url` to match your GitHub Pages URL
+
+4. **Your site will be available at:**
+   - `https://yourusername.github.io/repository-name/` (for project sites)
+   - `https://yourusername.github.io/` (for user/organization sites)
+
+#### Option 2: Manual Deployment
+
+1. Build the site locally:
+   ```bash
+   bundle exec jekyll build
+   ```
+
+2. Push the `_site` folder to the `gh-pages` branch:
+   ```bash
+   git subtree push --prefix _site origin gh-pages
+   ```
+
+#### Important Configuration Notes
+
+- **For project sites** (repository name like `nurgun-portfolio`):
+  ```yaml
+  url: https://yourusername.github.io
+  baseurl: /nurgun-portfolio
+  ```
+
+- **For user/organization sites** (repository name like `username.github.io`):
+  ```yaml
+  url: https://yourusername.github.io
+  baseurl: ""
+  ```
 
 ### Other Hosting
 
