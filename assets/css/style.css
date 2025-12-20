@@ -1,0 +1,373 @@
+/* ============================================================================
+   Reset & Base
+   ============================================================================ */
+html {
+  box-sizing: border-box;
+}
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+body {
+  margin: 0;
+  background: #ffe4e6;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, Roboto, Oxygen-Sans, Cantarell, 'Helvetica Neue', sans-serif;
+  -webkit-font-feature-settings: 'liga' 1, 'kern' 1;
+  font-feature-settings: 'liga' 1, 'kern' 1;
+}
+
+/* ============================================================================
+   Header
+   ============================================================================ */
+header {
+  position: relative;
+  height: 45vh;
+  min-height: 280px;
+  width: 100%;
+  overflow: hidden;
+  background: #212220;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 6vw));
+}
+header div {
+  position: absolute;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+  width: 80vw;
+  padding-bottom: 1.5rem;
+  margin: 0 10vw;
+  bottom: calc(6vw + 3rem);
+}
+header h1 {
+  margin: 0;
+  font-size: 6rem;
+  line-height: 0.6;
+  font-weight: 700;
+  margin-top: 3rem;
+}
+header h1 a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+}
+header h2 {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 300;
+  margin: -0.6rem 0 0;
+}
+header form fieldset {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  text-align: right;
+}
+header form fieldset label {
+  display: none;
+}
+header form fieldset input {
+  text-align: left;
+  border: 0;
+  background: transparent;
+  font-size: 1rem;
+  height: 1.5rem;
+  line-height: 1.5rem;
+  color: rgba(255, 255, 255, 0.6);
+  width: auto;
+  padding: 0;
+}
+header form fieldset button {
+  display: none;
+}
+header nav {
+  bottom: -2rem;
+  right: 0;
+  position: absolute;
+  width: 100%;
+  font-size: 1.125rem;
+}
+header nav ul {
+  width: 100%;
+  padding: 0;
+  list-style: none;
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+}
+header nav ul li a {
+  padding: 0;
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+}
+header nav ul li a:hover {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ============================================================================
+   Main Content
+   ============================================================================ */
+main {
+  padding-top: 5vh;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: #222;
+  padding-bottom: 5vh;
+}
+main > * {
+  width: 80vw;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 50rem;
+}
+main * {
+  margin-top: 0;
+}
+main * + * {
+  margin-top: 1.5rem;
+  margin-bottom: 0;
+}
+main h2,
+main h3 {
+  font-weight: 700;
+  margin-bottom: 0;
+  letter-spacing: -0.03em;
+}
+main h2 {
+  color: #222;
+  font-size: 2.4rem;
+  line-height: 1.1;
+}
+main h3 {
+  color: #222;
+  line-height: 1.1;
+  font-size: 2rem;
+}
+main h3 a,
+main h2 a {
+  border-color: transparent;
+}
+main a {
+  color: #597530;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(185, 59, 46, 0.6);
+}
+main a:hover {
+  border-bottom-color: rgba(185, 59, 46, 1);
+}
+
+/* ============================================================================
+   Contact Page
+   ============================================================================ */
+.social-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.social-list li {
+  margin: 0.5rem 0;
+}
+
+/* ============================================================================
+   Projects Section
+   ============================================================================ */
+.projects {
+  position: relative;
+}
+.projects:before,
+.projects:after {
+  content: ' ';
+  display: block;
+  width: 10vw;
+  margin: 3rem auto;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.3);
+}
+.projects .items {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -0.5rem;
+  margin-right: -0.5rem;
+}
+.projects .items .project {
+  flex: 1 0 100%;
+  margin: 0 0.5rem 3rem 0.5rem;
+}
+@media screen and (min-width: 40rem) {
+  .projects .items {
+    justify-content: space-between;
+  }
+  .projects .items .project {
+    flex: 1 0 48%;
+  }
+  .projects .items .project:nth-child(3) {
+    margin-top: 3rem;
+  }
+}
+.project {
+  vertical-align: top;
+  width: auto;
+  margin-top: 0;
+}
+.project h3 {
+  font-size: 1.5rem;
+  margin: 0 0 0.5rem 0;
+}
+.project h3 a {
+  color: #597530;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.project h3 img {
+  width: 32px;
+  height: 32px;
+  display: block;
+}
+.project h4 {
+  font-size: 1.125rem;
+  margin: 0 0 0.5rem 0;
+}
+.project h4 a {
+  color: #597530;
+}
+.project p {
+  margin: 0.75rem 0;
+}
+.meta {
+  opacity: 1;
+  font-size: 1rem;
+  margin-top: 0;
+  color: #6d6e68;
+}
+
+/* ============================================================================
+   Home Section
+   ============================================================================ */
+.home {
+  position: relative;
+}
+.home__intro {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+.home__profile-photo {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  display: block;
+  margin: 0 auto 1.5rem;
+  border: 3px solid #597530;
+  object-fit: cover;
+}
+.home h2 {
+  font-size: 2rem;
+  margin: 0 0 0.5rem 0;
+}
+.home__intro-text {
+  font-size: 1.25rem;
+  color: #6d6e68;
+  line-height: 1.6;
+}
+
+/* ============================================================================
+   Blog Preview
+   ============================================================================ */
+.blog-preview h3 {
+  margin-top: 3rem;
+}
+.recent-posts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.recent-posts li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+.recent-posts li:last-child {
+  border-bottom: none;
+}
+.recent-posts a {
+  color: #597530;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(185, 59, 46, 0.6);
+}
+.recent-posts a:hover {
+  border-bottom-color: rgba(185, 59, 46, 1);
+}
+.post-date {
+  color: #6d6e68;
+  font-size: 0.9rem;
+  margin-left: 0.75rem;
+}
+
+/* ============================================================================
+   Footer
+   ============================================================================ */
+footer {
+  border-top: 1px solid #ddd;
+  background: #fff;
+  padding: 3rem 0;
+}
+footer > div {
+  width: 80vw;
+  margin: 0 auto;
+  max-width: 50rem;
+  display: flex;
+  gap: 3rem;
+}
+footer .column {
+  flex: 1;
+}
+footer h3 {
+  font-size: 1.125rem;
+  margin: 0 0 1.5rem 0;
+  font-weight: 700;
+}
+footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+footer li {
+  margin: 0.75rem 0;
+}
+footer a {
+  color: #597530;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(185, 59, 46, 0.6);
+}
+footer a:hover {
+  border-bottom-color: rgba(185, 59, 46, 1);
+}
+footer p {
+  text-align: center;
+  margin-top: 3rem;
+  color: #6d6e68;
+  font-size: 0.9rem;
+}
+
+/* ============================================================================
+   Responsive
+   ============================================================================ */
+@media screen and (max-width: 40rem) {
+  header h1 {
+    font-size: 3.5rem;
+    margin-top: 1.5rem;
+  }
+  header h2 {
+    font-size: 1rem;
+  }
+  main h2 {
+    font-size: 1.75rem;
+  }
+  main h3 {
+    font-size: 1.25rem;
+  }
+  footer > div {
+    flex-direction: column;
+  }
+}

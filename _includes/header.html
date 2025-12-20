@@ -1,0 +1,17 @@
+<header class="header" role="banner">
+    <div class="header__container">
+        <div class="header__branding">
+            <h1 class="header__title">
+                <a href="{{ '/' | relative_url }}" class="header__title-link">{{ site.title }}</a>
+            </h1>
+            <p class="header__subtitle">{{ site.description }}</p>
+        </div>
+        
+        <nav class="header__nav" role="navigation" aria-label="Main navigation">
+            <a href="{{ '/' | relative_url }}" class="header__nav-link">Blog</a>
+            <a href="{{ '/about' | relative_url }}" class="header__nav-link">About</a>
+            <a href="{{ '/projects' | relative_url }}" class="header__nav-link">Projects</a>
+            <a href="{{ '/contact' | relative_url }}" class="header__nav-link">Contact</a>
+        </nav>
+    </div>
+</header>

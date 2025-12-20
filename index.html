@@ -1,0 +1,48 @@
+---
+layout: default
+title: Home
+---
+
+<section class="home">
+  <div class="home__intro" style="display: flex; align-items: center; justify-content: space-between; gap: 2rem;">
+    <div class="home__intro-texts">
+      <h2>Hi, my name is Nurgun Hajirahimova</h2>
+      <p class="home__intro-text">I am a student learning web development, creating personal projects, and exploring new technologies.</p>
+    </div>
+    
+    <!-- Right side profile image -->
+    <img src="{{ '/images/profile.jpg' | relative_url }}" alt="Profile photo" class="profile-img" style="max-width: 200px; border-radius: 50%;">
+  </div>
+
+  <section class="projects">
+    <h3>Recent Projects</h3>
+    <div class="items">
+      <div class="project">
+        <h4><a href="{{ '/projects/fast-app' | relative_url }}">Student Study App</a></h4>
+        <p>A lightweight study application focusing on performance and accessibility.<br />
+        <a href="#">Read more</a></p>
+      </div>
+      <div class="project">
+        <h4><a href="{{ '/projects/design-system' | relative_url }}">Component Design System</a></h4>
+        <p>A small component library with tokens and Storybook documentation.<br />
+        <a href="#">Read more</a></p>
+      </div>
+      <div class="project">
+        <h4><a href="{{ '/projects/accessibility-tool' | relative_url }}">Accessibility Audit Tool</a></h4>
+        <p>A tool to run automated accessibility audits and generate reports.<br />
+        <a href="#">Read more</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="blog-preview">
+    <h3>Latest Blog Posts</h3>
+    <ul class="recent-posts">
+      {% for post in site.posts limit: 3 %}
+        <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a> <span class="post-date">{{ post.date | date: "%b %d, %Y" }}</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+</section>
+
+

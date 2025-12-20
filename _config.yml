@@ -1,0 +1,40 @@
+# Jekyll Configuration
+title: Nurgun Hajirahimova
+description: Building things that matter
+url: https://your-domain.com
+author: Your Name
+email: nhajirahimova27008@ada.edu.az
+
+# Build settings
+markdown: kramdown
+theme: null
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+# Collections
+collections:
+  posts:
+    output: true
+    permalink: /:year/:month/:day/:title/
+  projects:
+    output: true
+    permalink: /projects/:title/
+
+defaults:
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+
+# Exclude from build
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - node_modules
+
+# Pagination (optional)
+paginate: 10
+paginate_path: /blog/page/:num/

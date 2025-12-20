@@ -1,0 +1,163 @@
+bundle exec jekyll buildbundle exec jekyll build<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Building Responsive Design Systems | Nurgun Hajirahimova</title>
+    <meta name="description" content="Building things that matter">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="canonical" href="http://localhost:4000/2024/12/15/design-systems/">
+    <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Building Responsive Design Systems | Nurgun Hajirahimova</title>
+<meta name="generator" content="Jekyll v4.3.4" />
+<meta property="og:title" content="Building Responsive Design Systems" />
+<meta name="author" content="Your Name" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Discover how to create scalable design systems that work beautifully across all devices." />
+<meta property="og:description" content="Discover how to create scalable design systems that work beautifully across all devices." />
+<link rel="canonical" href="http://localhost:4000/2024/12/15/design-systems/" />
+<meta property="og:url" content="http://localhost:4000/2024/12/15/design-systems/" />
+<meta property="og:site_name" content="Nurgun Hajirahimova" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2024-12-15T00:00:00+04:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Building Responsive Design Systems" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Your Name"},"dateModified":"2024-12-15T00:00:00+04:00","datePublished":"2024-12-15T00:00:00+04:00","description":"Discover how to create scalable design systems that work beautifully across all devices.","headline":"Building Responsive Design Systems","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/2024/12/15/design-systems/"},"url":"http://localhost:4000/2024/12/15/design-systems/"}</script>
+<!-- End Jekyll SEO tag -->
+
+    <link type="application/atom+xml" rel="alternate" href="http://localhost:4000/feed.xml" title="Nurgun Hajirahimova" />
+</head>
+<body>
+
+    <header>
+        <div>
+            <h1><a href="/">Nurgun Hajirahimova</a></h1>
+            <h2>Building things that matter</h2>
+            <form method="get" action="/">
+                <fieldset>
+                    <label for="s">Search term</label>
+                    <input type="text" value="" name="s" id="s" placeholder="Search...">
+                    <button type="submit">Search</button>
+                </fieldset>
+            </form>
+            <nav>
+                <ul>
+                    <li><a href="/">Blog</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/projects">Projects</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <article class="post">
+    <header class="post__header">
+        <h1 class="post__title">Building Responsive Design Systems</h1>
+        <div class="post__meta">
+            <time class="post__date" datetime="2024-12-15T00:00:00+04:00">
+                December 15, 2024
+            </time>
+            
+                <span class="post__categories">
+                    
+                        <a href="/blog/category/design" class="post__category">
+                            Design
+                        </a>
+                        <span class="post__separator">, </span>
+                    
+                        <a href="/blog/category/css" class="post__category">
+                            CSS
+                        </a>
+                        
+                    
+                </span>
+            
+        </div>
+    </header>
+
+    <div class="post__content">
+        <p>A well-designed design system is the backbone of modern digital products. It ensures consistency, speeds up development, and makes maintenance easier.</p>
+
+<h2 id="components-first">Components First</h2>
+
+<p>Start by identifying the core components your system needs. These should be reusable, flexible, and built with accessibility in mind.</p>
+
+<div class="language-css highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">/* Example: Button component */</span>
+<span class="nc">.btn</span> <span class="p">{</span>
+  <span class="nl">padding</span><span class="p">:</span> <span class="m">0.75rem</span> <span class="m">1.5rem</span><span class="p">;</span>
+  <span class="nl">font-size</span><span class="p">:</span> <span class="m">1rem</span><span class="p">;</span>
+  <span class="nl">border</span><span class="p">:</span> <span class="nb">none</span><span class="p">;</span>
+  <span class="nl">border-radius</span><span class="p">:</span> <span class="m">4px</span><span class="p">;</span>
+  <span class="nl">cursor</span><span class="p">:</span> <span class="nb">pointer</span><span class="p">;</span>
+  <span class="nl">transition</span><span class="p">:</span> <span class="n">background-color</span> <span class="m">0.2s</span> <span class="nb">ease</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="nc">.btn--primary</span> <span class="p">{</span>
+  <span class="nl">background-color</span><span class="p">:</span> <span class="nx">#0969da</span><span class="p">;</span>
+  <span class="nl">color</span><span class="p">:</span> <span class="nx">white</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="nc">.btn--primary</span><span class="nd">:hover</span> <span class="p">{</span>
+  <span class="nl">background-color</span><span class="p">:</span> <span class="nx">#0860ca</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h2 id="responsive-considerations">Responsive Considerations</h2>
+
+<p>When building components, think mobile-first. Define your base styles for small screens, then enhance for larger viewports using media queries.</p>
+
+<h2 id="documentation">Documentation</h2>
+
+<p>Good documentation is essential. Your team needs to understand how to use each component, what variations exist, and when to use each one.</p>
+
+<p>Design systems grow over time. Start with the essentials and expand as your needs evolve.</p>
+
+    </div>
+
+    <footer class="post__footer">
+        <nav class="post__nav">
+            
+                <a href="/2024/12/05/semantic-html/" class="post__nav-link post__nav-link--prev">
+                    ← Semantic HTML: Writing Better Markup
+                </a>
+            
+            
+                <a href="/2024/12/19/web-performance/" class="post__nav-link post__nav-link--next">
+                    Getting Started with Web Performance →
+                </a>
+            
+        </nav>
+    </footer>
+</article>
+
+    </main>
+
+    <footer>
+        <div>
+            <div class="column">
+                <h3>Learn More</h3>
+                <ul>
+                    <li><a href="/about">About Me</a></li>
+                    <li><a href="/projects">My Projects</a></li>
+                    <li><a href="/">Blog</a></li>
+                </ul>
+            </div>
+            <div class="column">
+                <h3>Connect</h3>
+                <div class="textwidget">
+                    <ul>
+                        <li><a href="https://github.com/nurgunhajirahimova-glitch/nurgun-portfolio" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                        <li><a href="https://www.codecademy.com/profiles/blog0127184931" target="_blank" rel="noopener noreferrer">Codecademy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p>&copy; 2025 Nurgun Hajirahimova. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/assets/js/script.js" defer></script>
+</body>
+</html>
