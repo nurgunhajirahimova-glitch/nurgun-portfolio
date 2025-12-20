@@ -1,7 +1,8 @@
 # Jekyll Configuration
 title: Nurgun Hajirahimova
 description: Building things that matter
-url: https://your-domain.com
+url: https://nurgunhajirahimova-glitch.github.io
+baseurl: /nurgun-portfolio
 author: Your Name
 email: nhajirahimova27008@ada.edu.az
 
